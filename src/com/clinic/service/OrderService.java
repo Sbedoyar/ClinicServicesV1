@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import com.clinic.model.enums.Role;
+import com.clinic.model.exceptions.BusinessException;
 import com.clinic.model.order.Order;
 import com.clinic.model.order.OrderItem;
 import com.clinic.model.person.Patient;
@@ -15,22 +16,22 @@ public class OrderService {
 
         // 1. Validar que el doctor no sea null
         if (doctor == null) {
-            throw new IllegalArgumentException("El doctor no puede ser null");
+            throw new BusinessException("El doctor no puede ser null");
         }
 
         // 2. Validar que el rol sea DOCTOR
         if (doctor.getRole() != Role.DOCTOR) {
-            throw new IllegalArgumentException("Solo un doctor puede crear ordenes");
+            throw new BusinessException("Solo un doctor puede crear ordenes");
         }
 
         // 3. Validar paciente
         if (patient == null) {
-            throw new IllegalArgumentException("El paciente no puede ser null");
+            throw new BusinessException("El paciente no puede ser null");
         }
 
         // 4. Validar que tenga items
         if (items == null || items.isEmpty()) {
-            throw new IllegalArgumentException("La orden debe tener al menos un item");
+            throw new BusinessException("La orden debe tener al menos un item");
         }
 
         // 5. Crear la orden si todo está correcto
